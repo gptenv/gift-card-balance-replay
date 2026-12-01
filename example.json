@@ -1,0 +1,68 @@
+{
+  "request": {
+    "opening": [
+      {
+        "card": "x",
+        "balance_cents": 100
+      }
+    ],
+    "events": [
+      {
+        "id": "a",
+        "card": "x",
+        "type": "redeem",
+        "cents": 75
+      },
+      {
+        "id": "a",
+        "card": "x",
+        "type": "redeem",
+        "cents": 75
+      },
+      {
+        "id": "a",
+        "card": "x",
+        "type": "load",
+        "cents": 75
+      },
+      {
+        "id": "b",
+        "card": "x",
+        "type": "redeem",
+        "cents": 50
+      },
+      {
+        "id": "c",
+        "card": "y",
+        "type": "load",
+        "cents": 200
+      }
+    ]
+  },
+  "result": {
+    "outstanding_cents": 225,
+    "balances": [
+      {
+        "card": "x",
+        "balance_cents": 25
+      },
+      {
+        "card": "y",
+        "balance_cents": 200
+      }
+    ],
+    "duplicates": [
+      1
+    ],
+    "rejected": [
+      {
+        "index": 2,
+        "reason": "conflicting_event_id"
+      },
+      {
+        "index": 3,
+        "reason": "insufficient_balance"
+      }
+    ]
+  }
+}
